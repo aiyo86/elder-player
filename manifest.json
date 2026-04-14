@@ -1,0 +1,22 @@
+{
+  "name": "乐听听 - 老年版播放器",
+  "short_name": "乐听听",
+  "description": "超大按钮，方便老人听戏听歌听评书",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f5f5f5",
+  "theme_color": "#1a73e8",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

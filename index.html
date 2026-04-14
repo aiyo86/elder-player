@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#1a73e8">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>乐听听</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- 首页 -->
+  <div id="page-home" class="page active">
+    <h1 class="app-title">🎵 乐听听</h1>
+    <div class="category-grid">
+      <button class="btn-category" onclick="showCategory('戏曲')">
+        <span class="cat-icon">🎭</span>
+        <span class="cat-label">戏曲</span>
+      </button>
+      <button class="btn-category" onclick="showCategory('相声')">
+        <span class="cat-icon">😄</span>
+        <span class="cat-label">相声</span>
+      </button>
+      <button class="btn-category" onclick="showCategory('新闻')">
+        <span class="cat-icon">📰</span>
+        <span class="cat-label">新闻</span>
+      </button>
+      <button class="btn-category" onclick="showCategory('音乐')">
+        <span class="cat-icon">🎶</span>
+        <span class="cat-label">音乐</span>
+      </button>
+      <button class="btn-category" onclick="showCategory('评书')">
+        <span class="cat-icon">📖</span>
+        <span class="cat-label">评书</span>
+      </button>
+      <button class="btn-category" onclick="showAll()">
+        <span class="cat-icon">📁</span>
+        <span class="cat-label">全部内容</span>
+      </button>
+    </div>
+    <div class="home-actions">
+      <button class="btn-action" onclick="showAddLink()">🔗 添加链接</button>
+      <button class="btn-action btn-action-blue" onclick="importFiles()">📥 导入本地文件</button>
+    </div>
+  </div>
+
+  <!-- 添加链接页 -->
+  <div id="page-add" class="page">
+    <button class="btn-back" onclick="goHome()">← 返回</button>
+    <h2 class="list-title">添加内容链接</h2>
+    <div class="form-group">
+      <label class="form-label">名称</label>
+      <input id="input-name" class="form-input" type="text" placeholder="例：京剧-霸王别姬">
+    </div>
+    <div class="form-group">
+      <label class="form-label">链接地址</label>
+      <input id="input-url" class="form-input" type="url" placeholder="粘贴音频/视频直链">
+    </div>
+    <div class="form-group">
+      <label class="form-label">分类</label>
+      <select id="input-cat" class="form-input">
+        <option value="戏曲">戏曲</option>
+        <option value="相声">相声</option>
+        <option value="新闻">新闻</option>
+        <option value="音乐">音乐</option>
+        <option value="评书">评书</option>
+        <option value="其他">其他</option>
+      </select>
+    </div>
+    <button class="btn-import" onclick="addLink()" style="margin-top:20px">✅ 添加</button>
+    <div id="add-status" class="add-status"></div>
+
+    <h3 class="list-title" style="margin-top:30px;font-size:24px;">已添加的链接</h3>
+    <div id="link-list" class="file-list" style="max-height:40vh;overflow-y:auto"></div>
+  </div>
+
+  <!-- 列表页 -->
+  <div id="page-list" class="page">
+    <button class="btn-back" onclick="goHome()">← 返回</button>
+    <h2 id="list-title" class="list-title"></h2>
+    <div id="file-list" class="file-list"></div>
+  </div>
+
+  <!-- 播放页 -->
+  <div id="page-player" class="page">
+    <button class="btn-back" onclick="goBack()">← 返回</button>
+    <div class="player-info">
+      <div id="now-playing-icon" class="now-playing-icon">🎵</div>
+      <div id="now-playing-title" class="now-playing-title">未播放</div>
+    </div>
+    <div class="player-progress">
+      <span id="time-current">0:00</span>
+      <div class="progress-bar" onclick="seek(event)">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+      <span id="time-total">0:00</span>
+    </div>
+    <div class="player-controls">
+      <button class="btn-ctrl" onclick="playPrev()">⏮<br><small>上一个</small></button>
+      <button class="btn-ctrl btn-play" id="btn-play" onclick="togglePlay()">▶<br><small>播放</small></button>
+      <button class="btn-ctrl" onclick="playNext()">⏭<br><small>下一个</small></button>
+    </div>
+  </div>
+
+  <audio id="audio-player"></audio>
+  <input type="file" id="file-input" multiple accept="audio/*,video/*" style="display:none" onchange="handleFiles(this.files)">
+
+  <script src="js/app.js"></script>
+</body>
+</html>
